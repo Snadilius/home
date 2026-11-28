@@ -1,201 +1,77 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>weCalPT 2.0</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: white;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3545a4">
+<title>Javiasensio.es · Índice de proyectos</title>
+<style>
+:root{--ink:#152338;--muted:#657389;--border:#e1e6ed;--bg:#f4f6f9;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}header{background:linear-gradient(120deg,#101c2c,#1e3650);color:#fff;padding:35px 24px 65px;position:relative;overflow:hidden}header:after{content:"";position:absolute;right:-130px;top:-215px;width:490px;height:490px;border:1px solid #ffffff12;border-radius:50%;box-shadow:0 0 0 50px #ffffff05,0 0 0 100px #ffffff04;pointer-events:none}.wrap{max-width:1060px;margin:auto;position:relative;z-index:1}.brand{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.025em;font-weight:600;color:#c3d0df}.brand-mark{display:grid;place-items:center;width:33px;height:33px;border:1px solid #ffffff35;border-radius:9px;font-size:13px;font-weight:750;color:white}h1{font-size:clamp(32px,5vw,52px);line-height:1.1;letter-spacing:-.045em;margin:30px 0 10px;font-weight:720}header p{color:#bccbda;margin:0;max-width:600px;font-size:16px}main{max-width:1108px;padding:0 24px;margin:-29px auto 0;position:relative;z-index:2}.section{background:white;border:1px solid var(--border);border-radius:22px;padding:25px;margin:0 0 22px;box-shadow:0 8px 30px #15233807}.section-head{display:flex;align-items:center;gap:12px;margin-bottom:20px}.section-icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:none;background:#e9f1fc;color:#2563ab}.section.personal .section-icon{background:#f5eee1;color:#98601f}.section h2{font-size:21px;line-height:1.2;margin:0 0 3px;letter-spacing:-.02em}.section-head p{font-size:13px;color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.tile{display:flex;flex-direction:column;align-items:flex-start;min-height:166px;text-align:left;border-radius:16px;padding:17px;position:relative;border:1px solid #dce6f4;background:#f4f8fe;transition:transform .2s,box-shadow .2s,border-color .2s;overflow:hidden;min-width:0}.tile[href]:hover,.tile[href]:focus-visible{transform:translateY(-4px);box-shadow:0 9px 18px #244f8120;border-color:#83a9db;outline:none}.tile-icon{display:grid;place-items:center;width:42px;height:42px;color:white;background:#3069b4;border-radius:12px;margin-bottom:16px}.tile h3{font-size:15px;line-height:1.3;margin:0 0 5px;font-weight:720}.tile p{font-size:12px;color:#566c85;margin:0 0 12px;line-height:1.4}.tile .foot{margin-top:auto;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:650;color:#3069b4}.tile .arrow{position:absolute;top:17px;right:15px;color:#3069b4}.tile.personal-card{background:#faf5ec;border-color:#e8dcc6}.tile.personal-card .tile-icon{background:#9c6e32}.tile.personal-card p{color:#7c6a51}.tile.personal-card .foot{color:#916127}.tile.pending{border-style:dashed;background:#fafbfc;color:#66768a;border-color:#dce2e9;box-shadow:none;cursor:default}.tile.pending .tile-icon{background:#e8edf3;color:#8794a6}.tile.pending h3{font-weight:600}.tile.pending .foot{color:#8995a5}.tile.planned{cursor:default}.tile.planned .foot{color:#6b7c91}.tile.personal-card.planned .foot{color:#946e37}.dot{width:7px;height:7px;border-radius:50%;background:#28a46d}.dot.wait{background:#b69a6d}.tile-icon svg,.section-icon svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.arrow svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}footer{text-align:center;color:#7d8998;font-size:12px;padding:5px 24px 24px;letter-spacing:.01em}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:155px}}@media(max-width:480px){header{padding:24px 17px 54px}h1{margin-top:23px}header p{font-size:14px}main{padding:0 12px;margin-top:-25px}.section{padding:16px;border-radius:18px;margin-bottom:14px}.section-head{gap:10px;margin-bottom:16px}.section h2{font-size:18px}.grid{gap:9px}.tile{padding:12px;min-height:145px;border-radius:13px}.tile-icon{width:37px;height:37px;margin-bottom:11px}.tile h3{font-size:14px}.tile p{font-size:11px}.tile .arrow{top:12px;right:11px}.tile .foot{font-size:10px}.section-head p{font-size:12px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-        .top-bar {
-            background-color: #06038d;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.5rem;
-            text-align: center;
-        }
+/* Compact, colourful dashboard */
+:root{--ink:#20304b;--muted:#69788f;--border:#e6eaf2;--bg:#f2f5fb}
+body{background:radial-gradient(ellipse at 8% 0%,#e9eaff 0,transparent 40%),radial-gradient(ellipse at 100% 40%,#dcf8f2 0,transparent 45%),#f4f6fb}
+header{background:linear-gradient(115deg,#172649 0%,#3545a4 53%,#147e91 100%);padding:23px 24px 49px}
+.wrap{max-width:920px}.brand{color:#e1e8ff}.brand-mark{background:#ffffff16}.brand-mark{width:30px;height:30px}
+h1{font-size:clamp(28px,4.4vw,43px);margin:19px 0 5px}header p{color:#e1e9fc;font-size:14px}
+main{max-width:968px;margin-top:-24px}.section{padding:18px 20px;border-radius:19px;margin-bottom:14px;box-shadow:0 8px 26px #263c6410}.section-head{margin-bottom:13px;gap:10px}.section-icon{width:35px;height:35px;border-radius:10px;background:#eeedff;color:#6753d2}.section.personal .section-icon{background:#fff0df;color:#c96b33}.section h2{font-size:18px}.section-head p{font-size:12px}.section-icon svg{width:20px;height:20px}
+.grid{gap:10px}.tile{min-height:118px;padding:12px 13px;border-radius:13px;border:1px solid #ffffff40;background:linear-gradient(135deg,#315ddd,#5549c6);color:white;box-shadow:0 5px 13px #3853ad1a}.tile-icon{width:31px;height:31px;border-radius:9px;margin-bottom:9px;background:#ffffff26;color:white}.tile-icon svg{width:19px;height:19px}.tile h3{font-size:13px;line-height:1.2;margin:0 0 4px;font-weight:750}.tile p{font-size:11px;line-height:1.3;color:#ffffffdf;margin:0 0 7px}.tile .foot,.tile.planned .foot{font-size:10px;color:#fff}.tile .arrow{top:12px;right:12px;color:#fff}.arrow svg{width:15px;height:15px}.tile[href]:hover,.tile[href]:focus-visible{transform:translateY(-3px);box-shadow:0 9px 20px #354fb83a;border-color:#ffffff60}.tile.planned:not(.personal-card){background:linear-gradient(135deg,#087f9b,#109f80)}.tile.personal-card,.tile.personal-card.planned{background:linear-gradient(135deg,#d35d4e,#b83976);border-color:#ffffff40}.tile.personal-card .tile-icon{background:#ffffff26;color:#fff}.tile.personal-card p{color:#fff0f4}.tile.personal-card .foot,.tile.personal-card.planned .foot{color:#fff}.dot{background:#a1f9ce}.dot.wait{background:#ffe3a1}
+.tile.pending{background:#f1f0fc;border:1px dashed #d3caee;color:#635e86;box-shadow:none}.tile.pending .tile-icon{background:#e3dff9;color:#8b78be}.tile.pending p{color:#76728e}.tile.pending .foot{color:#76728e}.section:not(.personal) .tile.pending:last-child{background:#eef5ff;border-color:#ccdcef}.section:not(.personal) .tile.pending:last-child .tile-icon{background:#dbe9fc;color:#6e91c6}.personal .tile.pending{background:#fff3e7;border-color:#f0d7bd;color:#8c624e}.personal .tile.pending .tile-icon{background:#f9e3ce;color:#b67d53}.personal .tile.pending p,.personal .tile.pending .foot{color:#927663}.personal .tile.pending:nth-child(3){background:#edf7f0;border-color:#cfe5d6;color:#567761}.personal .tile.pending:nth-child(3) .tile-icon{background:#d9edde;color:#609775}.personal .tile.pending:nth-child(3) p,.personal .tile.pending:nth-child(3) .foot{color:#68856e}.personal .tile.pending:last-child{background:#fceef5;border-color:#ecd0e1;color:#986485}.personal .tile.pending:last-child .tile-icon{background:#f3ddeb;color:#b5759b}.personal .tile.pending:last-child p,.personal .tile.pending:last-child .foot{color:#93728a}
+footer{padding:3px 15px 18px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:112px}}
+@media(max-width:480px){header{padding:20px 16px 43px}h1{margin-top:15px}header p{font-size:13px}main{padding:0 12px;margin-top:-21px}.section{padding:13px;border-radius:16px;margin-bottom:11px}.section-head{margin-bottom:10px}.section h2{font-size:16px}.section-head p{font-size:11px}.grid{gap:8px}.tile{min-height:111px;padding:10px;border-radius:11px}.tile-icon{width:29px;height:29px;margin-bottom:7px}.tile h3{font-size:13px}.tile p{font-size:11px}.tile .foot{font-size:10px}.tile .arrow{top:10px;right:10px}}
 
-        .logo {
-            color: #06038d;
-            font-weight: bold;
-            font-size: 2.5rem;
-            margin-left: 20px;
-            text-align: left;
-            position: absolute;
-            left: 20px;
-        }
+/* Four compact tiles per row, including phones */
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:850px){
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ .tile{min-width:0;min-height:108px;padding:10px 8px;align-items:center;text-align:center}
+ .tile-icon{margin-bottom:8px}
+ .tile h3{font-size:12px;overflow-wrap:anywhere}
+ .tile p{display:none}
+ .tile .foot{font-size:9px;justify-content:center;line-height:1.2}
+ .tile .arrow{display:none}
+}
+@media(max-width:480px){
+ main{padding:0 8px}
+ .section{padding:11px 8px}
+ .grid{gap:5px}
+ .tile{min-height:94px;padding:8px 4px;border-radius:10px;justify-content:flex-start}
+ .tile-icon{width:29px;height:29px;margin-bottom:7px}
+ .tile h3{font-size:clamp(9.5px,2.8vw,12px);line-height:1.16;margin:0;letter-spacing:-.025em}
+ .tile .foot{display:none}
+ .tile.pending h3{font-weight:650}
+}
 
-        .legend {
-            font-size: 1rem;
-            color: #333;
-            text-align: justify;
-            margin-top: 60px;
-            max-width: 600px;
-        }
-
-        .legend a {
-            color: #06038d;
-            font-weight: bold;
-            text-decoration: none;
-        }
-
-        .legend a:hover {
-            text-decoration: underline;
-        }
-
-        .container {
-            padding: 10px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-         .input-section {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-            margin-top: 20px;
-            width: 90%;
-        }
-
-        .inputs {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            border: 1px solid black;
-            padding: 20px;
-            background-color: #f9f9f9;
-            width: 90%;
-            max-width: 400px;
-            border-radius: 10px;
-        }
-
-        .input-group {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .inputs label {
-            font-weight: bold;
-            width: 50%;
-            text-align: left;
-        }
-
-        .inputs input {
-            width: 50%;
-            padding: 5px;
-            font-size: 1rem;
-        }
-
-        .result-box {
-            width: 90%;
-            max-width: 450px;
-            height: 200px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: #cceeff;
-            font-size: 4rem;
-            font-weight: bold;
-            border-radius: 10px;
-        }
-
-        .calculate-button {
-            margin-top: 20px;
-            padding: 10px 20px;
-            font-size: 1.2rem;
-            background-color: #0046ad;
-            color: white;
-            border: none;
-            cursor: pointer;
-            border-radius: 5px;
-        }
-
-        @media (max-width: 600px) {
-            .top-bar {
-                font-size: 1.5rem;
-                height: 60px;
-            }
-
-            .logo {
-                font-size: 2rem;
-                left: 10px;
-            }
-
-            .legend {
-                font-size: 0.9rem;
-                max-width: 90%;
-            }
-
-            .inputs, .result-box {
-                width: 95%;
-                padding: 15px;
-            }
-
-            .result-box {
-                font-size: 2.5rem;
-                height: 120px;
-            }
-        }
-    </style>
+</style>
 </head>
 <body>
-    <div class="top-bar">weCalPT 2.0</div>
-    <div class="container">
-        <div class="logo">werfen</div>
-        <p class="legend">
-            Si tiene los datos necesarios para realizar los cálculos, introduzca en los campos correspondientes y obtendrá el resultado que ha de poner en el ACL Elite PRO.<br>  
-            Si necesita ayuda <a href="ayuda.html">pulse aquí</a>.
-        </p>
-        <div class="input-section">
-            <div class="inputs">
-                <div class="input-group">
-                    <label for="y">y:</label>
-                    <input type="number" id="y" step="any">
-                </div>
-                <div class="input-group">
-                    <label for="x">x:</label>
-                    <input type="number" id="x" step="any">
-                </div>
-                <div class="input-group">
-                    <label for="normalidad">Normalidad (seg):</label>
-                    <input type="number" id="normalidad" step="any">
-                </div>
-                <div class="input-group">
-                    <label for="calibracion">100% Calibración (seg):</label>
-                    <input type="number" id="calibracion" step="any">
-                </div>
-            </div>
-            <div class="result-box" id="result">0.0</div>
-        </div>
-        <button class="calculate-button" onclick="calculate()">Calcular</button>
-    </div>
-
-    <script>
-        function calculate() {
-            const values = ['y', 'x', 'normalidad', 'calibracion'].map(id => parseFloat(document.getElementById(id).value));
-            
-            if (values.some(isNaN)) {
-                document.getElementById('result').textContent = "Error";
-                return;
-            }
-
-            const [y, x, normalidad, calibracion] = values;
-            const factor = calibracion / normalidad;
-            const result = 1 / (y* factor + x);
-            
-            document.getElementById('result').textContent = result.toFixed(1);
-        }
-    </script>
-</body>
-</html>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><defs>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6h8v4H8zM8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01" stroke-width="2"/></symbol>
+<symbol id="i-curve" viewBox="0 0 24 24"><path d="M3 3v18h18M5 17c2-1 3-1 5-3 2-3 2-7 5-8 2-1 3-1 6-1"/></symbol>
+<symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6M10 3v7l-5.5 8A2 2 0 0 0 6 21h12a2 2 0 0 0 1.5-3L14 10V3M8 15h8"/><path d="M10 18h.01M14 17h.01"/></symbol>
+<symbol id="i-cook" viewBox="0 0 24 24"><path d="M6 13a4.5 4.5 0 1 1 2-8 4.3 4.3 0 0 1 8 0 4.5 4.5 0 1 1 2 8v7H6v-7zM6 17h12"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+</defs></svg>
+<header><div class="wrap"><div class="brand"><span class="brand-mark">JA</span> javiasensio.es</div><h1>Índice de proyectos</h1><p>Un espacio para mis herramientas, aplicaciones y proyectos personales.</p></div></header>
+<main>
+<section class="section" aria-labelledby="professional"><div class="section-head"><div class="section-icon"><svg><use href="#i-lab"/></svg></div><div><h2 id="professional">Hemostasia y aplicaciones</h2><p>Herramientas de trabajo y formación.</p></div></div><div class="grid">
+<a class="tile" href="https://javiasensio.es/calpt/"><span class="tile-icon"><svg><use href="#i-calc"/></svg></span><span class="arrow"><svg><use href="#i-arrow"/></svg></span><h3>Calculadora ACL ELITE Pro</h3><p>Calibración del tiempo de protrombina.</p><span class="foot"><span class="dot"></span> Abrir herramienta</span></a>
+<!-- Sustituir este article por un enlace a la URL definitiva cuando se publique el simulador. -->
+<article class="tile planned"><span class="tile-icon"><svg><use href="#i-curve"/></svg></span><h3>Simulador Curvas TOP</h3><p>Curvas de reacción y formación ACL TOP.</p><span class="foot"><span class="dot wait"></span> Pendiente de enlazar</span></article>
+<article class="tile pending"><span class="tile-icon"><svg><use href="#i-plus"/></svg></span><h3>Próxima herramienta</h3><p>Espacio reservado.</p><span class="foot">Próximamente</span></article>
+<article class="tile pending"><span class="tile-icon"><svg><use href="#i-plus"/></svg></span><h3>Próxima herramienta</h3><p>Espacio reservado.</p><span class="foot">Próximamente</span></article>
+</div></section>
+<section class="section personal" aria-labelledby="personal"><div class="section-head"><div class="section-icon"><svg><use href="#i-folder"/></svg></div><div><h2 id="personal">Proyectos personales</h2><p>Recetas, aficiones y otros proyectos.</p></div></div><div class="grid">
+<!-- Sustituir este article por un enlace a /recetas/ cuando esté publicado. -->
+<article class="tile personal-card planned"><span class="tile-icon"><svg><use href="#i-cook"/></svg></span><h3>Recetas</h3><p>El recetario casero de Rosa Herrero.</p><span class="foot"><span class="dot wait"></span> Pendiente de publicar</span></article>
+<article class="tile pending"><span class="tile-icon"><svg><use href="#i-plus"/></svg></span><h3>Próximo proyecto</h3><p>Espacio reservado.</p><span class="foot">Próximamente</span></article>
+<article class="tile pending"><span class="tile-icon"><svg><use href="#i-plus"/></svg></span><h3>Próximo proyecto</h3><p>Espacio reservado.</p><span class="foot">Próximamente</span></article>
+<article class="tile pending"><span class="tile-icon"><svg><use href="#i-plus"/></svg></span><h3>Próximo proyecto</h3><p>Espacio reservado.</p><span class="foot">Próximamente</span></article>
+</div></section>
+</main><footer>javiasensio.es · Repositorio personal de proyectos</footer>
+</body></html>
