@@ -56,7 +56,11 @@ button.tile{cursor:pointer}
 button.tile:hover,button.tile:focus-visible{transform:translateY(-2px);box-shadow:0 8px 18px #354fb82b;outline:2px solid #8799df;outline-offset:2px}
 @media(max-width:480px){.tile{min-height:84px;padding:8px 3px}.tile h3{font-size:clamp(9.5px,2.8vw,12px);overflow-wrap:anywhere}}
 dialog{width:min(380px,calc(100% - 32px));padding:24px;border:0;border-radius:20px;background:white;color:var(--ink);box-shadow:0 22px 80px #18274455}dialog::backdrop{background:#101b35a8;backdrop-filter:blur(4px)}dialog h2{margin:0 0 8px;font-size:21px}dialog p{color:var(--muted);font-size:14px;margin:0 0 14px}dialog label{display:block;font-weight:650;font-size:13px;margin-bottom:6px}dialog input{font:inherit;width:100%;border:1px solid #cbd4e5;border-radius:10px;padding:12px;outline-color:#5549c6}dialog .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}dialog button{border:0;border-radius:10px;padding:10px 16px;font-weight:650;cursor:pointer}#cancelAccess{background:#edf0f6;color:#37455d}#submitAccess{color:white;background:linear-gradient(135deg,#315ddd,#5549c6)}#accessError{color:#b4233a;font-size:13px;margin:8px 0 0;min-height:18px}#accessNote{color:#37455d}
-</style>
+
+html.home-locked header,html.home-locked main,html.home-locked footer{display:none}
+html.home-locked body{min-height:100vh}
+html.home-locked #cancelAccess{display:none}
+</style><script>document.documentElement.classList.add('home-locked');</script>
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -86,10 +90,16 @@ dialog{width:min(380px,calc(100% - 32px));padding:24px;border:0;border-radius:20
 </main><footer>javiasensio.es · Repositorio personal de proyectos</footer>
 <dialog aria-labelledby="accessTitle" id="accessDialog"><form id="accessForm"><h2 id="accessTitle">Acceso profesional</h2><p id="accessProject"></p><label for="accessPassword">Contraseña</label><input autocapitalize="none" autocomplete="off" id="accessPassword" required="" spellcheck="false" type="password"/><p id="accessError" role="alert"></p><div class="actions"><button id="cancelAccess" type="button">Cancelar</button><button id="submitAccess" type="submit">Entrar</button></div></form></dialog>
 <script>
-(()=>{const dlg=document.getElementById('accessDialog'), form=document.getElementById('accessForm'), pwd=document.getElementById('accessPassword'), error=document.getElementById('accessError'), project=document.getElementById('accessProject');let target='';
- document.querySelectorAll('[data-protected]').forEach(tile=>tile.addEventListener('click',()=>{target=tile.dataset.target;project.textContent=tile.querySelector('h3').textContent;form.reset();error.textContent='';dlg.showModal();pwd.focus();}));
- document.getElementById('cancelAccess').addEventListener('click',()=>dlg.close());
- form.addEventListener('submit',e=>{e.preventDefault();if(pwd.value!=='topdog'){error.textContent='Contraseña incorrecta.';pwd.select();return;}pwd.value='';if(target){dlg.close();location.assign(target);}else{error.textContent='Contraseña correcta. Herramienta pendiente de publicar.';}});
+(()=>{const dlg=document.getElementById('accessDialog'), form=document.getElementById('accessForm'), pwd=document.getElementById('accessPassword'), error=document.getElementById('accessError'), project=document.getElementById('accessProject'), title=document.getElementById('accessTitle'), cancel=document.getElementById('cancelAccess');let target='', mode='home';
+ const key='javiasensio.home.unlocked';
+ function hasSession(){try{return sessionStorage.getItem(key)==='1'}catch(e){return false}}
+ function openAccess(kind,tile){mode=kind;target=tile?tile.dataset.target:'';title.textContent=kind==='home'?'Acceso a javiasensio.es':'Acceso profesional';project.textContent=kind==='home'?'Introduce la contraseña para acceder al índice de proyectos.':tile.querySelector('h3').textContent;form.reset();error.textContent='';cancel.hidden=kind==='home';if(!dlg.open)dlg.showModal();pwd.focus()}
+ function unlock(){document.documentElement.classList.remove('home-locked');try{sessionStorage.setItem(key,'1')}catch(e){};dlg.close()}
+ document.querySelectorAll('[data-protected]').forEach(tile=>tile.addEventListener('click',()=>openAccess('project',tile)));
+ cancel.addEventListener('click',()=>{if(mode!=='home')dlg.close()});
+ dlg.addEventListener('cancel',e=>{if(mode==='home')e.preventDefault()});
+ form.addEventListener('submit',e=>{e.preventDefault();if(pwd.value!=='topdog'){error.textContent='Contraseña incorrecta.';pwd.select();return;}pwd.value='';if(mode==='home'){unlock();return;}if(target){dlg.close();location.assign(target);}else{error.textContent='Contraseña correcta. Herramienta pendiente de publicar.';}});
  dlg.addEventListener('close',()=>{form.reset();error.textContent='';});
+ if(hasSession()){document.documentElement.classList.remove('home-locked')}else{openAccess('home')}
 })();
 </script></body></html>
