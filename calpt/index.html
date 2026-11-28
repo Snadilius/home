@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="ja-locked">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -148,6 +148,21 @@
             }
         }
     </style>
+
+<style id="ja-access-style">
+html.ja-locked body > :not(#ja-access) { display: none !important; }
+#ja-access { display:none; }
+html.ja-locked #ja-access { display:grid; place-items:center; min-height:100vh; min-height:100dvh; padding:20px; box-sizing:border-box; background:#f1f4fa; }
+#ja-access * { box-sizing:border-box; }
+#ja-access form { width:100%; max-width:380px; padding:28px; border-radius:18px; background:#fff; box-shadow:0 12px 48px #12245c22; color:#182344; }
+#ja-access h2 { font-size:23px; margin:0 0 8px; color:#06038d; }
+#ja-access p { font-size:15px; line-height:1.5; margin:0 0 18px; }
+#ja-access label { display:block; font-weight:bold; font-size:14px; margin-bottom:8px; }
+#ja-access input { width:100%; padding:12px; font:inherit; font-size:16px; border:1px solid #b8c5df; border-radius:9px; }
+#ja-access button { display:block; width:100%; margin-top:16px; padding:12px; font:inherit; font-weight:bold; color:white; background:#06038d; border:0; border-radius:9px; cursor:pointer; }
+#ja-access #ja-error { color:#b4233a; margin:8px 0 0; min-height:20px; }
+#ja-access a { display:block; text-align:center; color:#06038d; font-size:14px; margin-top:16px; }
+</style>
 </head>
 <body>
     <div class="top-bar">weCalPT 2.0</div>
@@ -197,5 +212,38 @@
             document.getElementById('result').textContent = result.toFixed(1);
         }
     </script>
+
+<section id="ja-access" aria-labelledby="ja-access-title" lang="es">
+  <form id="ja-access-form">
+    <h2 id="ja-access-title">Acceso profesional</h2>
+    <p>Calculadora ACL ELITE Pro · weCalPT 2.0</p>
+    <label for="ja-password">Contraseña</label>
+    <input id="ja-password" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+    <p id="ja-error" role="alert"></p>
+    <button type="submit">Entrar</button>
+    <a href="/">Volver al inicio</a>
+    <noscript>Activa JavaScript para acceder a la calculadora.</noscript>
+  </form>
+</section>
+<script id="ja-access-script">
+(function(){
+  const key='javiasensio.home.unlocked';
+  const form=document.getElementById('ja-access-form');
+  const pwd=document.getElementById('ja-password');
+  const error=document.getElementById('ja-error');
+  function unlock(){
+    try{sessionStorage.setItem(key,'1')}catch(e){}
+    document.documentElement.classList.remove('ja-locked');
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(pwd.value!=='topdog'){error.textContent='Contraseña incorrecta.';pwd.select();return;}
+    pwd.value='';error.textContent='';unlock();
+  });
+  let allowed=false;
+  try{allowed=sessionStorage.getItem(key)==='1'}catch(e){}
+  if(allowed)unlock();
+})();
+</script>
 </body>
 </html>
