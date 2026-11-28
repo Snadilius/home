@@ -1,9 +1,10 @@
 <!DOCTYPE html>
+
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#3545a4">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#3545a4" name="theme-color"/>
 <title>Javiasensio.es · Índice de proyectos</title>
 <style>
 :root{--ink:#152338;--muted:#657389;--border:#e1e6ed;--bg:#f4f6f9;--white:#fff}
@@ -45,33 +46,51 @@ footer{padding:3px 15px 18px}
  .tile.pending h3{font-weight:650}
 }
 
+
+/* Icono y título únicamente; cuatro botones por fila */
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile{min-height:92px;justify-content:center;align-items:center;text-align:center;padding:12px 8px;width:100%;font:inherit;cursor:default}
+.tile h3{margin:0;max-width:100%;overflow-wrap:normal}
+.tile-icon{margin-bottom:8px;flex-shrink:0}
+button.tile{cursor:pointer}
+button.tile:hover,button.tile:focus-visible{transform:translateY(-2px);box-shadow:0 8px 18px #354fb82b;outline:2px solid #8799df;outline-offset:2px}
+@media(max-width:480px){.tile{min-height:84px;padding:8px 3px}.tile h3{font-size:clamp(9.5px,2.8vw,12px);overflow-wrap:anywhere}}
+dialog{width:min(380px,calc(100% - 32px));padding:24px;border:0;border-radius:20px;background:white;color:var(--ink);box-shadow:0 22px 80px #18274455}dialog::backdrop{background:#101b35a8;backdrop-filter:blur(4px)}dialog h2{margin:0 0 8px;font-size:21px}dialog p{color:var(--muted);font-size:14px;margin:0 0 14px}dialog label{display:block;font-weight:650;font-size:13px;margin-bottom:6px}dialog input{font:inherit;width:100%;border:1px solid #cbd4e5;border-radius:10px;padding:12px;outline-color:#5549c6}dialog .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}dialog button{border:0;border-radius:10px;padding:10px 16px;font-weight:650;cursor:pointer}#cancelAccess{background:#edf0f6;color:#37455d}#submitAccess{color:white;background:linear-gradient(135deg,#315ddd,#5549c6)}#accessError{color:#b4233a;font-size:13px;margin:8px 0 0;min-height:18px}#accessNote{color:#37455d}
 </style>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><defs>
-<symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6h8v4H8zM8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01" stroke-width="2"/></symbol>
-<symbol id="i-curve" viewBox="0 0 24 24"><path d="M3 3v18h18M5 17c2-1 3-1 5-3 2-3 2-7 5-8 2-1 3-1 6-1"/></symbol>
-<symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6M10 3v7l-5.5 8A2 2 0 0 0 6 21h12a2 2 0 0 0 1.5-3L14 10V3M8 15h8"/><path d="M10 18h.01M14 17h.01"/></symbol>
-<symbol id="i-cook" viewBox="0 0 24 24"><path d="M6 13a4.5 4.5 0 1 1 2-8 4.3 4.3 0 0 1 8 0 4.5 4.5 0 1 1 2 8v7H6v-7zM6 17h12"/></symbol>
-<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
-<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
-<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-calc" viewbox="0 0 24 24"><rect height="19" rx="2" width="14" x="5" y="2.5"></rect><path d="M8 6h8v4H8zM8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01" stroke-width="2"></path></symbol>
+<symbol id="i-curve" viewbox="0 0 24 24"><path d="M3 3v18h18M5 17c2-1 3-1 5-3 2-3 2-7 5-8 2-1 3-1 6-1"></path></symbol>
+<symbol id="i-lab" viewbox="0 0 24 24"><path d="M9 3h6M10 3v7l-5.5 8A2 2 0 0 0 6 21h12a2 2 0 0 0 1.5-3L14 10V3M8 15h8"></path><path d="M10 18h.01M14 17h.01"></path></symbol>
+<symbol id="i-cook" viewbox="0 0 24 24"><path d="M6 13a4.5 4.5 0 1 1 2-8 4.3 4.3 0 0 1 8 0 4.5 4.5 0 1 1 2 8v7H6v-7zM6 17h12"></path></symbol>
+<symbol id="i-folder" viewbox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></symbol>
+<symbol id="i-plus" viewbox="0 0 24 24"><path d="M12 6v12M6 12h12"></path></symbol>
+<symbol id="i-arrow" viewbox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></symbol>
 </defs></svg>
 <header><div class="wrap"><div class="brand"><span class="brand-mark">JA</span> javiasensio.es</div><h1>Índice de proyectos</h1><p>Un espacio para mis herramientas, aplicaciones y proyectos personales.</p></div></header>
 <main>
-<section class="section" aria-labelledby="professional"><div class="section-head"><div class="section-icon"><svg><use href="#i-lab"/></svg></div><div><h2 id="professional">Hemostasia y aplicaciones</h2><p>Herramientas de trabajo y formación.</p></div></div><div class="grid">
-<a class="tile" href="https://javiasensio.es/calpt/"><span class="tile-icon"><svg><use href="#i-calc"/></svg></span><span class="arrow"><svg><use href="#i-arrow"/></svg></span><h3>Calculadora ACL ELITE Pro</h3><p>Calibración del tiempo de protrombina.</p><span class="foot"><span class="dot"></span> Abrir herramienta</span></a>
+<section aria-labelledby="professional" class="section"><div class="section-head"><div class="section-icon"><svg><use href="#i-lab"></use></svg></div><div><h2 id="professional">Hemostasia y aplicaciones</h2><p>Herramientas de trabajo y formación.</p></div></div><div class="grid">
+<button aria-haspopup="dialog" class="tile" data-protected="true" data-target="https://javiasensio.es/calpt/" type="button"><span class="tile-icon"><svg><use href="#i-calc"></use></svg></span><h3>Calculadora ACL ELITE Pro</h3></button>
 <!-- Sustituir este article por un enlace a la URL definitiva cuando se publique el simulador. -->
-<article class="tile planned"><span class="tile-icon"><svg><use href="#i-curve"/></svg></span><h3>Simulador Curvas TOP</h3><p>Curvas de reacción y formación ACL TOP.</p><span class="foot"><span class="dot wait"></span> Pendiente de enlazar</span></article>
-<article class="tile pending"><span class="tile-icon"><svg><use href="#i-plus"/></svg></span><h3>Próxima herramienta</h3><p>Espacio reservado.</p><span class="foot">Próximamente</span></article>
-<article class="tile pending"><span class="tile-icon"><svg><use href="#i-plus"/></svg></span><h3>Próxima herramienta</h3><p>Espacio reservado.</p><span class="foot">Próximamente</span></article>
+<button aria-haspopup="dialog" class="tile planned" data-protected="true" data-target="" type="button"><span class="tile-icon"><svg><use href="#i-curve"></use></svg></span><h3>Simulador Curvas TOP</h3></button>
+<button aria-haspopup="dialog" class="tile pending" data-protected="true" data-target="" type="button"><span class="tile-icon"><svg><use href="#i-plus"></use></svg></span><h3>Próxima herramienta</h3></button>
+<button aria-haspopup="dialog" class="tile pending" data-protected="true" data-target="" type="button"><span class="tile-icon"><svg><use href="#i-plus"></use></svg></span><h3>Próxima herramienta</h3></button>
 </div></section>
-<section class="section personal" aria-labelledby="personal"><div class="section-head"><div class="section-icon"><svg><use href="#i-folder"/></svg></div><div><h2 id="personal">Proyectos personales</h2><p>Recetas, aficiones y otros proyectos.</p></div></div><div class="grid">
+<section aria-labelledby="personal" class="section personal"><div class="section-head"><div class="section-icon"><svg><use href="#i-folder"></use></svg></div><div><h2 id="personal">Proyectos personales</h2><p>Recetas, aficiones y otros proyectos.</p></div></div><div class="grid">
 <!-- Sustituir este article por un enlace a /recetas/ cuando esté publicado. -->
-<article class="tile personal-card planned"><span class="tile-icon"><svg><use href="#i-cook"/></svg></span><h3>Recetas</h3><p>El recetario casero de Rosa Herrero.</p><span class="foot"><span class="dot wait"></span> Pendiente de publicar</span></article>
-<article class="tile pending"><span class="tile-icon"><svg><use href="#i-plus"/></svg></span><h3>Próximo proyecto</h3><p>Espacio reservado.</p><span class="foot">Próximamente</span></article>
-<article class="tile pending"><span class="tile-icon"><svg><use href="#i-plus"/></svg></span><h3>Próximo proyecto</h3><p>Espacio reservado.</p><span class="foot">Próximamente</span></article>
-<article class="tile pending"><span class="tile-icon"><svg><use href="#i-plus"/></svg></span><h3>Próximo proyecto</h3><p>Espacio reservado.</p><span class="foot">Próximamente</span></article>
+<article class="tile personal-card planned"><span class="tile-icon"><svg><use href="#i-cook"></use></svg></span><h3>Recetas</h3></article>
+<article class="tile pending"><span class="tile-icon"><svg><use href="#i-plus"></use></svg></span><h3>Próximo proyecto</h3></article>
+<article class="tile pending"><span class="tile-icon"><svg><use href="#i-plus"></use></svg></span><h3>Próximo proyecto</h3></article>
+<article class="tile pending"><span class="tile-icon"><svg><use href="#i-plus"></use></svg></span><h3>Próximo proyecto</h3></article>
 </div></section>
 </main><footer>javiasensio.es · Repositorio personal de proyectos</footer>
-</body></html>
+<dialog aria-labelledby="accessTitle" id="accessDialog"><form id="accessForm"><h2 id="accessTitle">Acceso profesional</h2><p id="accessProject"></p><label for="accessPassword">Contraseña</label><input autocapitalize="none" autocomplete="off" id="accessPassword" required="" spellcheck="false" type="password"/><p id="accessError" role="alert"></p><div class="actions"><button id="cancelAccess" type="button">Cancelar</button><button id="submitAccess" type="submit">Entrar</button></div></form></dialog>
+<script>
+(()=>{const dlg=document.getElementById('accessDialog'), form=document.getElementById('accessForm'), pwd=document.getElementById('accessPassword'), error=document.getElementById('accessError'), project=document.getElementById('accessProject');let target='';
+ document.querySelectorAll('[data-protected]').forEach(tile=>tile.addEventListener('click',()=>{target=tile.dataset.target;project.textContent=tile.querySelector('h3').textContent;form.reset();error.textContent='';dlg.showModal();pwd.focus();}));
+ document.getElementById('cancelAccess').addEventListener('click',()=>dlg.close());
+ form.addEventListener('submit',e=>{e.preventDefault();if(pwd.value!=='topdog'){error.textContent='Contraseña incorrecta.';pwd.select();return;}pwd.value='';if(target){dlg.close();location.assign(target);}else{error.textContent='Contraseña correcta. Herramienta pendiente de publicar.';}});
+ dlg.addEventListener('close',()=>{form.reset();error.textContent='';});
+})();
+</script></body></html>
